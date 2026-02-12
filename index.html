@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Valentine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+:root { --cover-scale: 80%; }
+* { box-sizing: border-box; margin: 0; padding: 0; cursor: none; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #000;
+  overflow-x: hidden;
+  position: relative;
+  color: #fff;
+}
+
+/* ===== SECTIONS ===== */
+section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 20px;
+  text-align: center;
+  position: relative;
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+  flex-direction: column;
+
+  /* restore background */
+  background-image: url('cover.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: var(--cover-scale);
+}
+section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.65));
+  z-index: 1;
+}
+section > * { position: relative; z-index: 2; }
+.hidden { display: none; }
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* TEXT */
+h1,h2 {
+  font-family: 'Press Start 2P', cursive;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+}
+button {
+  margin-top: 12px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  box-shadow: 0 4px 0 #aaa;
+  transition: 0.2s;
+  cursor: pointer;
+}
+button:hover {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #aaa;
+}
+
+/* VIDEO */
+.video-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 30px;
+}
+.video-wrapper video {
+  width: 320px;
+  max-width: 90%;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(255,150,180,0.6);
+}
+
+/* STARS */
+.stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.star {
+  position: absolute;
+  width: 4px; height: 4px;
+  background: #fff;
+  box-shadow: 0 0 14px #fff, 0 0 25px #ffd6f0;
+  animation: twinkle 2.5s infinite ease-in-out;
+}
+@keyframes twinkle {
+  0%,100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.4); }
+}
+
+/* SHOOTING STARS */
+.shooting-star {
+  position: fixed;
+  width: 160px; height: 3px;
+  background: linear-gradient(90deg,#fff,transparent);
+  transform: rotate(-45deg);
+  animation: shoot 1s linear forwards;
+  z-index: 0;
+}
+@keyframes shoot {
+  to { transform: translate(-800px,800px) rotate(-45deg); opacity:0; }
+}
+
+/* CLOUDS */
+.cloud { position: fixed; width: 260px; opacity: 0.3; animation: drift 30s linear infinite; z-index:1;}
+.cloud.layer2 { top:30%; animation-duration:45s; }
+.cloud.layer3 { top:55%; animation-duration:60s; }
+.cloud.layer4 { top:75%; animation-duration:80s; }
+@keyframes drift {
+  from { transform: translateX(-500px); }
+  to { transform: translateX(130vw); }
+}
+
+/* HEART CURSOR */
+.cursor-heart {
+  position: fixed;
+  width:14px; height:14px;
+  background:#ff8fa3;
+  transform:rotate(45deg);
+  pointer-events:none;
+  z-index:9999;
+}
+.cursor-heart::before,
+.cursor-heart::after {
+  content:''; position:absolute; width:14px; height:14px; background:#ff8fa3; border-radius:50%;
+}
+.cursor-heart::before { top:-7px; }
+.cursor-heart::after { left:-7px; }
+
+/* HUB */
+.hub-layout { display:flex; align-items:center; gap:60px; flex-wrap:wrap; justify-content:center; }
+.picture-slot {
+  border-radius:30px;
+  border:2px solid rgba(255,200,210,0.4);
+  background:rgba(255,150,170,0.1);
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 40px rgba(255,150,170,0.3);
+  padding:10px;
+}
+.fit-picture { max-width:300px; border-radius:30px; }
+
+.icon-column { display:flex; flex-direction:column; gap:30px; }
+.icon {
+  width:70px;height:70px;
+  background:#ff9fb3;
+  border-radius:20px;
+  display:flex;justify-content:center;align-items:center;
+  box-shadow:0 6px 0 #d87a8f;
+  transition:0.2s;
+}
+.icon:hover { transform:translateY(4px); box-shadow:0 3px 0 #d87a8f; }
+.icon-img { width:60%; }
+
+/* MEMORY CARDS */
+.memory-cards { display:flex; gap:30px; margin-top:40px; flex-wrap:wrap; justify-content:center;}
+.flip-card { width:250px;height:350px; perspective:1000px;}
+.flip-card-inner { position:relative;width:100%;height:100%; transition:transform 0.8s; transform-style:preserve-3d; }
+.flip-card:hover .flip-card-inner { transform:rotateY(180deg);}
+.flip-card-front,.flip-card-back {
+  position:absolute;width:100%;height:100%;
+  border-radius:20px; backface-visibility:hidden;
+  box-shadow:0 0 40px rgba(255,150,180,0.4);
+}
+.flip-card-front img { width:100%;height:100%;object-fit:cover;border-radius:20px;}
+.flip-card-back {
+  background:rgba(255,150,180,0.2);
+  backdrop-filter:blur(12px);
+  transform:rotateY(180deg);
+  display:flex;justify-content:center;align-items:center;
+  padding:20px;font-size:0.9rem;
+}
+
+/* VALENTINE */
+#valentine { background:#000; }
+.valentine-buttons { display:flex; gap:40px; justify-content:center; position:relative; margin-top:30px;}
+#noBtn {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  transform: translate(-50%, 0);
+  transition: left 0.3s ease, top 0.3s ease;
+}
+#fireworks { position:fixed; inset:0; pointer-events:none; z-index:9998; }
+
+.love-message {
+  margin-top:40px;
+  max-width:500px;
+  line-height:1.8;
+  opacity:0;
+  transform:translateY(20px);
+  transition:1.8s ease;
+}
+.love-message.show { opacity:1; transform:translateY(0); }
+
+/* FLOATING HEARTS */
+.floating-heart {
+  position:fixed;
+  font-size:26px;
+  animation:floatUp 5s linear forwards;
+  pointer-events:none;
+  z-index:9997;
+}
+@keyframes floatUp {
+  0% { transform:translateY(0); opacity:1;}
+  100% { transform:translateY(-300px) scale(1.6); opacity:0;}
+}
+
+/* ===== WHY I LOVE YOU ===== */
+.letter-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 500px;
+}
+.letter-box {
+  background: rgba(255,150,170,0.15);
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(255,200,210,0.4);
+  border-radius: 30px;
+  padding: 40px;
+  box-shadow: 0 0 50px rgba(255,150,180,0.3);
+  color: #fff;
+  text-align: left;
+  line-height: 1.8;
+  font-size: 1rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeLetter 1s forwards;
+}
+@keyframes fadeLetter {
+  to { opacity:1; transform:translateY(0); }
+}
+.love-heading {
+  position:absolute;
+  top:40px;
+  width:100%;
+  text-align:center;
+  font-family:'Press Start 2P', cursive;
+  font-size:1.5rem;
+  color:#fff;
+  z-index:2;
+}
+
+/* ===== OUR FUTURE TOGETHER - SPOTIFY ===== */
+.spotify-wrapper {
+  max-width: 400px;
+  width: 90%;
+  margin: 20px auto;
+}
+.spotify-wrapper iframe {
+  width: 100%;
+  height: 380px;
+  border-radius: 20px;
+}
+
+</style>
+</head>
+<body>
+
+<audio id="clickSound" preload="auto" src="click.mp3"></audio>
+
+<div class="stars" id="stars"></div>
+<img src="cloud.png" class="cloud" style="top:10%;">
+<img src="cloud.png" class="cloud layer2">
+<img src="cloud.png" class="cloud layer3">
+<img src="cloud.png" class="cloud layer4">
+
+<div class="cursor-heart" id="cursor"></div>
+
+<!-- ===== SECTIONS ===== -->
+<section id="cover">
+  <h2>TO THE PRETTIEST GIRL EVER</h2>
+  <button onclick="goTo('intro')">PLAY</button>
+</section>
+
+<section class="hidden" id="intro">
+  <div class="video-wrapper">
+    <video autoplay muted loop playsinline>
+      <source src="yourvideo.mp4" type="video/mp4">
+    </video>
+  </div>
+  <h1>This is for you, My Love.</h1>
+  <button onclick="goTo('page3')">NEXT</button>
+</section>
+
+<section class="hidden" id="page3">
+  <h2>Ready for the surprise?</h2>
+  <button onclick="goTo('hub')">YES</button>
+</section>
+
+<section class="hidden" id="hub">
+  <div class="hub-layout">
+    <div class="picture-slot">
+      <img src="mypicture.png" class="fit-picture">
+    </div>
+    <div class="icon-column">
+      <div class="icon" onclick="goTo('memory')"><img src="myicon1.png" class="icon-img"></div>
+      <div class="icon" onclick="goTo('love')"><img src="myicon2.png" class="icon-img"></div>
+      <div class="icon" onclick="goTo('future')"><img src="myicon3.png" class="icon-img"></div>
+    </div>
+  </div>
+  <button onclick="goTo('valentine')">Only click when done</button>
+</section>
+
+<section class="hidden" id="memory">
+  <h1>What I want to experience with you</h1>
+  <div class="memory-cards">
+    <div class="flip-card"><div class="flip-card-inner">
+      <div class="flip-card-front"><img src="Tina1.jpeg"></div>
+      <div class="flip-card-back">Firstly, I  want you to imagine a quiet morning on a Saturday, the sun hasn't risen yet its just us with the faint sound of the tv in the background (I cant fall asleep without some sort of noise). My arms wrapped around you while I leave small kisses on your forehead and I tell you how much I love you and how i appreciate you. I know you'll be the best part of every morning, every night and everything in between. </div>
+    </div></div>
+    <div class="flip-card"><div class="flip-card-inner">
+      <div class="flip-card-front"><img src="Tina2.jpeg"></div>
+      <div class="flip-card-back">Making cookies or brownies at 10pm at night, music in the background probably a song you feel really deeply (Billie) while you sing your heart out and I smile at you because I love every part of you and everything that comes with you. Feeding you a cookie while I probably focus way too much at how you take a bite of it.</div>
+    </div></div>
+    <div class="flip-card"><div class="flip-card-inner">
+      <div class="flip-card-front"><img src="Tina3.jpeg"></div>
+      <div class="flip-card-back">Exploring the world with you even if that means an adventure just in our town, I want to experience new things with you. Getting in the car and just driving with no destination in mind but feeling completely at peace because every time I look over I see you and that's more than enough.</div>
+    </div></div>
+  </div>
+  <button onclick="goTo('hub')">BACK</button>
+</section>
+
+<section class="hidden" id="love">
+  <h1 class="love-heading">Why I Love You</h1>
+  <div class="letter-center">
+    <div class="letter-box">
+      <p>My Dearest Love,</p>
+      <p>From the first moment I saw you, my world became brighter. I felt instant comfort which is not usually a feeling a resonate with. You make me feel seen, heard and appreciated.</p>
+      <p>I can't begin to express how grateful I am to have met you when I did, I also hope you know that I'll still love you through everything even the moments you might deem as too much for me to handle. </p>
+      <p>I love you and I will spend every day making sure you feel the same.</p>
+	  <p>Forever yours,</p>
+      <p>Zarah</p>
+      <button onclick="goTo('hub')" style="margin-top:20px;">BACK</button>
+    </div>
+  </div>
+</section>
+
+<section class="hidden" id="future">
+  <h1>I feel these as deeply as I feel you</h1>
+  <p>Here’s a playlist I made for us </p>
+  <div class="spotify-wrapper">
+    <iframe src="https://open.spotify.com/embed/playlist/5AkVUDChaVMx2I3tDaXHF4?si=wnwhDjtPRP-JSEU5dEduow&pi=3UF_6B0WQqCVB" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>
+  </div>
+  <button onclick="goTo('hub')">BACK</button>
+</section>
+
+<section class="hidden" id="valentine">
+  <h1>Will you be my Valentine?</h1>
+  <div class="valentine-buttons">
+    <button id="yesBtn">YES</button>
+    <button id="noBtn">NO</button>
+  </div>
+  <canvas id="fireworks"></canvas>
+  <div id="loveMessage" class="love-message hidden">
+    You just made me the happiest person alive <br><br>
+    I hope you enjoyed my cringyness
+  </div>
+  <audio id="bgMusic" loop>
+    <source src="romantic.mp3" type="audio/mpeg">
+  </audio>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  // ===== Cursor Heart =====
+  const cursor = document.getElementById("cursor");
+  document.addEventListener("mousemove", e => {
+    cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px) rotate(45deg)`;
+  });
+
+  // ===== Stars =====
+  const stars = document.getElementById("stars");
+  for (let i = 0; i < 220; i++) {
+    const s = document.createElement("div");
+    s.className = "star";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.left = Math.random() * 100 + "%";
+    stars.appendChild(s);
+  }
+
+  // ===== Shooting Stars =====
+  setInterval(() => {
+    if (Math.random() < 0.7) {
+      const st = document.createElement("div");
+      st.className = "shooting-star";
+      st.style.top = Math.random() * 50 + "vh";
+      st.style.left = Math.random() * 100 + "vw";
+      document.body.appendChild(st);
+      setTimeout(() => st.remove(), 1000);
+    }
+  }, 2000);
+
+  // ===== Click Sound =====
+  const clickSound = document.getElementById("clickSound");
+  document.addEventListener("click", e => {
+    if (e.target.closest("button") || e.target.closest(".icon")) {
+      clickSound.currentTime = 0;
+      clickSound.play().catch(() => { });
+    }
+  });
+
+  // ===== Page Navigation =====
+  window.goTo = function (id) {
+    document.querySelectorAll("section").forEach(s => {
+      s.classList.add("hidden");
+      s.style.pointerEvents = "none";
+    });
+    const active = document.getElementById(id);
+    active.classList.remove("hidden");
+    active.style.pointerEvents = "auto";
+  };
+
+  // ===== Valentine Page: Smooth Moving NO Button =====
+  const noBtn = document.getElementById("noBtn");
+  document.addEventListener("mousemove", e => {
+    const valentine = document.getElementById("valentine");
+    if (valentine.classList.contains("hidden")) return;
+
+    const rect = noBtn.getBoundingClientRect();
+    const dx = rect.left + rect.width / 2 - e.clientX;
+    const dy = rect.top + rect.height / 2 - e.clientY;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+    if (distance < 120) {
+      let newX = rect.left + (dx / distance) * 40;
+      let newY = rect.top + (dy / distance) * 40;
+
+      // keep inside screen
+      newX = Math.max(20, Math.min(newX, window.innerWidth - rect.width - 20));
+      newY = Math.max(20, Math.min(newY, window.innerHeight - rect.height - 20));
+
+      noBtn.style.left = newX + "px";
+      noBtn.style.top = newY + "px";
+    }
+  });
+
+  // ===== Fireworks & Floating Hearts =====
+  const yesBtn = document.getElementById("yesBtn");
+  const canvas = document.getElementById("fireworks");
+  const ctx = canvas.getContext("2d");
+  const loveMessage = document.getElementById("loveMessage");
+  const bgMusic = document.getElementById("bgMusic");
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  function createHeartFirework(x, y) {
+    const particles = [];
+    for (let i = 0; i < 60; i++) {
+      const t = i / 60 * Math.PI * 2;
+      const scale = 12;
+      const px = scale * 16 * Math.pow(Math.sin(t), 3);
+      const py = -scale * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      particles.push({ x, y, vx: px * 0.1, vy: py * 0.1, alpha: 1 });
+    }
+    return particles;
+  }
+
+  let fireworks = [];
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    fireworks.forEach((fw, i) => {
+      fw.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= 0.015;
+        ctx.fillStyle = `rgba(255,150,200,${p.alpha})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      if (fw.every(p => p.alpha <= 0)) fireworks.splice(i, 1);
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  function createFloatingHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating-heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.bottom = "0px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+
+  yesBtn.addEventListener("click", () => {
+    bgMusic.play().catch(() => { });
+    loveMessage.classList.remove("hidden");
+    setTimeout(() => loveMessage.classList.add("show"), 100);
+
+    for (let i = 0; i < 6; i++) {
+      fireworks.push(createHeartFirework(Math.random() * canvas.width, Math.random() * canvas.height / 2));
+    }
+    for (let i = 0; i < 40; i++) {
+      setTimeout(createFloatingHeart, i * 150);
+    }
+  });
+
+});
+
+// JavaScript code goes here (same as previous for cursor, stars, fireworks, Valentine No/Yes, etc.)
+</script>
+
+</body>
+</html>
+
